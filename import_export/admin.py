@@ -476,9 +476,7 @@ class ImportMixin(BaseImportMixin, ImportExportMixinBase):
         if import_form is None:
             return {}
         return {
-            "import_file_name": import_form.cleaned_data[
-                "import_file"
-            ].tmp_storage_name,
+            "import_file_name": import_form.cleaned_data["import_file"].tmp_storage_name,
             "original_file_name": import_form.cleaned_data["import_file"].name,
             "input_format": import_form.cleaned_data["input_format"],
             "resource": import_form.cleaned_data.get("resource", ""),
