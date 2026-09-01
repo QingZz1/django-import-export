@@ -116,7 +116,7 @@ class ImportMixin(BaseImportMixin, ImportExportMixinBase):
 
     def get_tmp_storage_class_kwargs(self):
         """Override this method to provide additional kwargs to temp storage class."""
-        return {}
+        return {"content_type": self.model._meta.get_field("content_type")}
 
     def has_import_permission(self, request):
         """
