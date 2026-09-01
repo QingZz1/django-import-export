@@ -355,7 +355,9 @@ class ImportMixin(BaseImportMixin, ImportExportMixinBase):
         have a single custom form class, you can set the ``confirm_form_class``
         attribute to change this for your subclass.
         """
-        return self.confirm_form_class
+        if self.confirm_form_class:
+            return self.confirm_form_class
+        return super().get_confirm_form_class(request, import_form)
 
     def get_confirm_form_kwargs(self, request, import_form=None):
         """
